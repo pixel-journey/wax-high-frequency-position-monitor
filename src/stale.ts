@@ -17,3 +17,8 @@ export function secondsUntilStale(quotedAt: number, nowSec: number, maxAgeSec: n
   const left = maxAgeSec - ageSec;
   return left > 0 ? left : 0;
 }
+
+/** True when age is within maxAgeSec (exact boundary is still fresh). */
+export function isFresh(quotedAt: number, nowSec: number, maxAgeSec: number): boolean {
+  return quoteAge(quotedAt, nowSec, maxAgeSec).fresh;
+}
