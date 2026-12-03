@@ -10,3 +10,10 @@ export function quoteAge(quotedAt: number, nowSec: number, maxAgeSec: number): {
   const ageSec = nowSec - quotedAt;
   return { ageSec, fresh: ageSec <= maxAgeSec };
 }
+
+/** Seconds remaining until the quote becomes stale (0 when already stale). */
+export function secondsUntilStale(quotedAt: number, nowSec: number, maxAgeSec: number): number {
+  const { ageSec } = quoteAge(quotedAt, nowSec, maxAgeSec);
+  const left = maxAgeSec - ageSec;
+  return left > 0 ? left : 0;
+}
