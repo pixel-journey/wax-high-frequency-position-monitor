@@ -22,3 +22,8 @@ export function secondsUntilStale(quotedAt: number, nowSec: number, maxAgeSec: n
 export function isFresh(quotedAt: number, nowSec: number, maxAgeSec: number): boolean {
   return quoteAge(quotedAt, nowSec, maxAgeSec).fresh;
 }
+
+/** True when age is strictly past maxAgeSec. */
+export function isStaleQuote(quotedAt: number, nowSec: number, maxAgeSec: number): boolean {
+  return !quoteAge(quotedAt, nowSec, maxAgeSec).fresh;
+}
