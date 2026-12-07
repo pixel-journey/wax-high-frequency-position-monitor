@@ -27,3 +27,9 @@ export function isFresh(quotedAt: number, nowSec: number, maxAgeSec: number): bo
 export function isStaleQuote(quotedAt: number, nowSec: number, maxAgeSec: number): boolean {
   return !quoteAge(quotedAt, nowSec, maxAgeSec).fresh;
 }
+
+/** True only on the inclusive boundary: ageSec === maxAgeSec. */
+export function isExactFresh(quotedAt: number, nowSec: number, maxAgeSec: number): boolean {
+  const row = quoteAge(quotedAt, nowSec, maxAgeSec);
+  return row.fresh && row.ageSec === maxAgeSec;
+}
