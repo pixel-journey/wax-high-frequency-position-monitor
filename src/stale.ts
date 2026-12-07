@@ -40,3 +40,10 @@ export function isExactFresh(quotedAt: number, nowSec: number, maxAgeSec: number
   const row = quoteAge(quotedAt, nowSec, maxAgeSec);
   return row.fresh && row.ageSec === maxAgeSec;
 }
+
+/** Floor basis points of age toward maxAgeSec (capped at 10000 once stale). */
+export function ageProgressBps(quotedAt: number, nowSec: number, maxAgeSec: number): number {
+  const { ageSec } = quoteAge(quotedAt, nowSec, maxAgeSec);
+  if (ageSec >= maxAgeSec) return 10_000;
+  return Math.floor((ageSec * 10_000) / maxAgeSec);
+}
