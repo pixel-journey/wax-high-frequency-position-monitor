@@ -52,3 +52,8 @@ export function ageProgressBps(quotedAt: number, nowSec: number, maxAgeSec: numb
   if (ageSec >= maxAgeSec) return 10_000;
   return Math.floor((ageSec * 10_000) / maxAgeSec);
 }
+
+/** True when age progress is exactly half of maxAgeSec (5000 bps). Nothing is polled. */
+export function isHalfAge(quotedAt: number, nowSec: number, maxAgeSec: number): boolean {
+  return ageProgressBps(quotedAt, nowSec, maxAgeSec) === 5_000;
+}
