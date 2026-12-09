@@ -41,6 +41,11 @@ export function isExactFresh(quotedAt: number, nowSec: number, maxAgeSec: number
   return row.fresh && row.ageSec === maxAgeSec;
 }
 
+/** True when ageSec is exactly 0 (quotedAt === nowSec). */
+export function isZeroAge(quotedAt: number, nowSec: number, maxAgeSec: number): boolean {
+  return quoteAge(quotedAt, nowSec, maxAgeSec).ageSec === 0;
+}
+
 /** Floor basis points of age toward maxAgeSec (capped at 10000 once stale). */
 export function ageProgressBps(quotedAt: number, nowSec: number, maxAgeSec: number): number {
   const { ageSec } = quoteAge(quotedAt, nowSec, maxAgeSec);
